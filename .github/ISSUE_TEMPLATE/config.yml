@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Sicherheitslücke melden
+    url: https://github.com/MuratUzxn/moodle-sync-open-source/security/advisories/new
+    about: Bitte sicherheitsrelevante Probleme NICHT als öffentliches Issue melden — siehe SECURITY.md.
+  - name: Frage stellen
+    url: https://github.com/MuratUzxn/moodle-sync-open-source/discussions
+    about: Allgemeine Fragen, Setup-Hilfe oder Diskussionen bitte in Discussions.

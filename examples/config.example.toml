@@ -1,0 +1,77 @@
+[moodle]
+base_url = "https://moodle.uni-XYZ.de"
+keychain_service = "moodle-sync"
+keychain_account = "your-username"
+
+[sync]
+inbox_dir = "~/Library/Mobile Documents/com~apple~CloudDocs/Moodle Arbeitsblätter"
+state_path = "~/Library/Application Support/moodle-sync/state.json"
+log_path   = "~/Library/Logs/moodle-sync/sync.log"
+download_timeout_sec = 120
+max_retries = 3
+retry_backoff_sec = 30
+on_update = "archive"
+
+[sync.schedule]
+# Sync-Zeiten (HH:MM, lokale Zeit). Beliebig viele Eintraege moeglich.
+# Nach Aenderung: `moodle-sync install-agent` ausfuehren.
+times = ["07:00", "19:00"]
+
+[notifications]
+enabled = true
+sound = "Glass"
+title = "Moodle-Sync"
+# Auch bei fehlerfreien Laeufen ohne neue/geaenderte Dateien benachrichtigen.
+notify_when_no_changes = false
+# Apple-Reminder fuer getrennte Arbeitsblatt- und Abgabenmeldungen anlegen.
+# Synct via iCloud auf iPhone + iPad.
+reminders_enabled = false
+reminders_list = "Moodle Sync"
+# Alte Apple-Reminder aus dieser Liste nach 7 Tagen loeschen; 0 deaktiviert.
+reminders_cleanup_days = 7
+
+[goodnotes_import]
+# Optional: Queue fuer einen iPad-Kurzbefehl, der neue PDFs per "Open In"
+# an Goodnotes uebergibt. Bestehende Configs ohne diesen Block bleiben unveraendert.
+enabled = true
+queue_dir = "~/Library/Mobile Documents/com~apple~CloudDocs/Moodle Arbeitsblätter/.goodnotes-import"
+mode = "ipad_shortcut"
+destination_policy = "mirror_course_folders"
+include_updates = "versioned_copy"
+
+# Each course gets its own folder under `inbox_dir`.
+# Optional `semester` creates `inbox_dir/<semester>/<label>/`.
+# Courses without `semester` are stored in `inbox_dir/Keine Zuordnung/<label>/`.
+# Find course_id with `moodle-sync discover`.
+
+[[courses]]
+course_id = 12345
+label = "Analysis I"
+semester = "SoSe26"
+filter = "all_pdfs"
+
+[[courses]]
+course_id = 12346
+label = "Lineare Algebra II"
+semester = "SoSe26"
+[courses.filter]
+filename_patterns = ["blatt", "übung", "uebung", "aufgabe", "sheet", "exercise"]
+case_insensitive = true
+require_pdf = true
+
+[[courses]]
+course_id = 12347
+label = "Theoretische Informatik"
+semester = "WS25-26"
+[courses.filter]
+section_patterns = ["Übung", "Aufgabenblätter"]
+require_pdf = true
+
+[[courses]]
+course_id = 12348
+label = "Datenbanken"
+semester = "WS25-26"
+[courses.filter]
+filename_patterns = ["blatt"]
+section_patterns  = ["Übung"]
+combine = "and"

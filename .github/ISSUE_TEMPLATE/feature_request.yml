@@ -1,0 +1,40 @@
+name: Feature Request
+description: Eine neue Funktion oder Verbesserung vorschlagen
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Danke für deinen Vorschlag. Bitte beschreibe das Problem oder den
+        Use-Case, den die Funktion lösen soll — nicht nur die Lösung selbst.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Welches Problem soll gelöst werden?
+      description: Worum geht es? Welcher Workflow ist heute umständlich oder unmöglich?
+      placeholder: "Aktuell muss ich nach jedem Sync manuell ..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposed-solution
+    attributes:
+      label: Vorgeschlagene Lösung
+      description: Wie könnte das aussehen? CLI-Subcommand, Config-Option, Verhalten?
+      placeholder: "Ein neuer Subcommand `moodle-sync ...` der ..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternativen, die du erwogen hast
+      description: Andere Lösungen oder Workarounds, die du bereits ausprobiert oder verworfen hast.
+
+  - type: textarea
+    id: additional-context
+    attributes:
+      label: Zusätzlicher Kontext
+      description: Mockups, Screenshots, Links zu ähnlichen Features in anderen Tools.

@@ -1,0 +1,84 @@
+name: Bug Report
+description: Einen Fehler in moodle-sync melden
+title: "[Bug]: "
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Danke, dass du dir die Zeit nimmst, einen Bug zu melden. Bitte fülle die
+        Felder so genau wie möglich aus — das hilft beim schnellen Reproduzieren.
+
+        **Bitte keine echten Moodle-Tokens, vollständigen URLs deiner Hochschule
+        oder personenbezogenen Daten posten.** Nutze Platzhalter wie
+        `https://moodle.example.edu`.
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: Was ist passiert?
+      description: Eine klare Beschreibung des Fehlers.
+      placeholder: "moodle-sync sync bricht mit Fehler XY ab, sobald ..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduktionsschritte
+      description: Welche Schritte führen zum Fehler?
+      placeholder: |
+        1. `moodle-sync init` ausgeführt
+        2. `moodle-sync sync --dry-run` ausgeführt
+        3. Fehler tritt auf
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Erwartetes Verhalten
+      placeholder: "Ich hatte erwartet, dass ..."
+    validations:
+      required: true
+
+  - type: input
+    id: macos-version
+    attributes:
+      label: macOS Version
+      placeholder: "14.5 (Sonoma)"
+    validations:
+      required: true
+
+  - type: input
+    id: python-version
+    attributes:
+      label: Python Version
+      description: Ausgabe von `python3 --version`
+      placeholder: "Python 3.12.4"
+    validations:
+      required: true
+
+  - type: input
+    id: moodle-sync-version
+    attributes:
+      label: moodle-sync Version
+      description: Ausgabe von `moodle-sync --version` oder Commit-Hash bei Dev-Install
+      placeholder: "0.1.0"
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevante Logs
+      description: |
+        Auszug aus `~/Library/Logs/moodle-sync/sync.log` oder Terminal-Output.
+        **Bitte vorher Tokens, vollständige URLs und persönliche Daten entfernen.**
+      render: shell
+
+  - type: textarea
+    id: additional-context
+    attributes:
+      label: Zusätzlicher Kontext
+      description: Alles, was sonst noch hilfreich sein könnte (z. B. ungewöhnliche Config, Multi-User-Setup).
